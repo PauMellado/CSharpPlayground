@@ -18,3 +18,7 @@ Console.WriteLine($"After deactivation: {employee.IsActive}");
 employee.Activate();
 
 Console.WriteLine($"After activation: {employee.IsActive}");
+
+employee.ChangePosition("Senior Software Engineer");
+
+Console.WriteLine($"New position: {employee.Position}");
