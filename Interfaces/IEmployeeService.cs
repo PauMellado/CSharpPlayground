@@ -4,7 +4,15 @@ namespace CSharpPlayground.Interfaces;
 
 public interface IEmployeeService
 {
-    void AddEmployee(Employee employee);
+    bool AddEmployee(Employee employee);
     Employee? GetEmployee(int id);
     List<Employee> GetAllEmployees();
+
+    bool UpdateEmployee(int id, string newPosition);
+
+    bool DeleteEmployee(int id);
+
+    bool DeactivateEmployee(int id);
+
+    bool ActivateEmployee(int id);
 }

@@ -7,9 +7,14 @@ public class EmployeeService : IEmployeeService
 {
     private readonly List<Employee> _employees = new();
 
-    public void AddEmployee(Employee employee)
+    public bool AddEmployee(Employee employee)
     {
+        if (_employees.Any(e => e.Id == employee.Id))
+        {
+            return false;
+        }
         _employees.Add(employee);
+        return true;
     }
 
     public Employee? GetEmployee(int id)
@@ -19,14 +24,67 @@ public class EmployeeService : IEmployeeService
 
     public List<Employee> GetAllEmployees()
     {
+        /*
+          List<Employee> listAux = new();
 
-        List<Employee> listAux = new();
+          foreach (Employee employee in _employees)
+          {
+              listAux.Add(employee);
 
-        foreach (Employee employee in _employees)
+          }
+          return listAux;*/
+        return _employees.ToList();
+    }
+
+    public bool UpdateEmployee(int id, string newPosition)
+    {
+        Employee? employeeCurrent = GetEmployee(id);
+        if (employeeCurrent == null)
         {
-            listAux.Add(employee);
+            return false;
+        }
+        employeeCurrent.ChangePosition(newPosition);
+        return true;
+    }
+
+    public bool DeleteEmployee(int id)
+    {
+        Employee? employeeCurrent = GetEmployee(id);
+        if (employeeCurrent == null)
+        {
+            return false;
 
         }
-        return listAux;
+
+        return _employees.Remove(employeeCurrent);
     }
+
+    public bool DeactivateEmployee(int id)
+    {
+        Employee? employeeCurrent = GetEmployee(id);
+        if (employeeCurrent == null)
+        {
+            return false;
+        }
+
+        employeeCurrent.Deactivate();
+
+        return true;
+    }
+
+    public bool ActivateEmployee(int id)
+    {
+        Employee? employeeCurrent = GetEmployee(id);
+
+        if (employeeCurrent == null)
+        {
+            return false;
+        }
+
+        employeeCurrent.Activate();
+
+        return true;
+    }
+
+
 }
